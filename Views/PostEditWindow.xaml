@@ -1,0 +1,74 @@
+﻿<Window x:Class="SocialNetworkApp.Views.PostEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Редактирование поста" Height="400" Width="450"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <!-- Если вы не добавили конвертер в App.xaml, раскомментируйте строку ниже -->
+        <!-- <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/> -->
+    </Window.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Текст поста -->
+        <TextBlock Grid.Row="0" Text="Текст поста:"/>
+        <TextBox Grid.Row="1" Text="{Binding Post.Text}" Height="80" 
+                 TextWrapping="Wrap" AcceptsReturn="True" 
+                 VerticalScrollBarVisibility="Auto" Margin="0,5"/>
+
+        <!-- Поиск пользователя -->
+        <TextBlock Grid.Row="2" Text="Поиск пользователя по логину:" Margin="0,10,0,0"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,5">
+            <TextBox Text="{Binding SearchLogin, UpdateSourceTrigger=PropertyChanged}" Width="150"/>
+            <Button Content="Найти" Command="{Binding SearchUserCommand}" Margin="5,0"/>
+        </StackPanel>
+
+        <!-- Результаты поиска -->
+        <TextBlock Grid.Row="4" Text="✓ Пользователь найден" 
+                   Visibility="{Binding UserFound, Converter={DynamicResource BoolToVisibilityConverter}}"
+                   Foreground="Green" Margin="0,5"/>
+        <TextBlock Grid.Row="4" Text="✗ Пользователь не найден" 
+                   Visibility="{Binding UserNotFound, Converter={DynamicResource BoolToVisibilityConverter}}"
+                   Foreground="Red" Margin="0,5"/>
+
+        <!-- Панель создания нового пользователя -->
+        <StackPanel Grid.Row="5" 
+                    Visibility="{Binding UserNotFound, Converter={DynamicResource BoolToVisibilityConverter}}"
+                    Margin="0,10">
+            <TextBlock Text="Создать нового пользователя:" FontWeight="Bold"/>
+            <TextBlock Text="Логин:" Margin="0,5,0,0"/>
+            <TextBox Text="{Binding NewLogin}" Margin="0,2"/>
+            <TextBlock Text="Email:" Margin="0,5,0,0"/>
+            <TextBox Text="{Binding NewEmail}" Margin="0,2"/>
+        </StackPanel>
+
+        <!-- Информация о выбранном пользователе -->
+        <TextBlock Grid.Row="6" 
+                   Visibility="{Binding UserFound, Converter={DynamicResource BoolToVisibilityConverter}}"
+                   Margin="0,5">
+            <Run Text="Пользователь: "/>
+            <Run Text="{Binding SelectedUser.Login}"/>
+            <Run Text=" ("/>
+            <Run Text="{Binding SelectedUser.Email}"/>
+            <Run Text=")"/>
+        </TextBlock>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="CancelButton_Click" Width="80"/>
+        </StackPanel>
+    </Grid>
+</Window>
